@@ -75,7 +75,7 @@ section{
   backdrop-filter:blur(10px);
 }
 
-/* Hero layout tuned for single first names (bride & groom) */
+/* Hero layout tuned for single first names ("Ayesha" & "Ahmed") */
 section.hero{
   min-height:84vh;
   background:
@@ -594,7 +594,7 @@ var CONFIG = {
   bride: "Ayesha Khan",
   groom: "Ahmed Ali",
 
-  weddingDate: "2027-12-18",
+  weddingDate: "2026-12-29",
   eventTime: "17:00",
   eventTimeRange: "5:00 PM – 10:00 PM",
 
@@ -606,17 +606,17 @@ var CONFIG = {
   inviteSignOff: "With love, and a lifetime of duas for their happiness.",
 
   events: [
-    { name: "Baraat Ceremony & Reception", date: "2027-12-18", timeRange: "5:00 PM – 10:00 PM" }
+    { name: "Baraat Ceremony & Reception", date: "2026-12-29", timeRange: "5:00 PM – 10:00 PM" }
   ],
 
-  venueName: "Grand Palace Banquet Hall",
-  venuePostcode: "AB1 2CD",
-  venueCityRegion: "Sample City, UK",
-  mapQuery: "Banquet Hall London",
+  venueName: "Walton View Hotel",
+  venuePostcode: "BD4 0RY",
+  venueCityRegion: "Bradford, West Yorkshire, UK",
+  mapQuery: "Walton View Hotel BD4 0RY Bradford",
 
   rsvpMessage: "Your presence would mean the world to us. Please let us know if you can join the celebration.",
   rsvpMaxGuests: 10,
-  rsvpWhatsApp: "", // customer number, e.g. "447000000000"
+  rsvpWhatsApp: "",
   closing: "We look forward to celebrating this blessed occasion with you."
 };
 
@@ -637,11 +637,11 @@ var CONFIG = {
   function noBreakPostcode(pc){return esc(String(pc||"").trim()).replace(/\s+/g,"\u00A0");}
 
   var fullVenue = C.venueName + ", " + C.venuePostcode + ", " + C.venueCityRegion;
-  var shortVenueLine = C.venueName + ", " + C.venueCityRegion.split(",")[0] + " · " + noBreakPostcode(C.venuePostcode);
-  var stackedVenueHTML = esc(C.venueName.toUpperCase()) + "<br>" + esc(C.venueCityRegion.split(",")[0].toUpperCase()) + " · " + noBreakPostcode(C.venuePostcode.toUpperCase());
+  var shortVenueLine = C.venueName + ", Bradford · " + noBreakPostcode(C.venuePostcode);
+  var stackedVenueHTML = esc(C.venueName.toUpperCase()) + "<br>" + esc("BRADFORD") + " · " + noBreakPostcode(C.venuePostcode.toUpperCase());
 
   var wd = parse(C.weddingDate);
-  var big = wd ? (DAYS[wd.getDay()].toUpperCase() + " " + ord(wd.getDate()).toUpperCase() + " " + MONTHS[wd.getMonth()].toUpperCase() + " " + wd.getFullYear()) : "DATE TO BE ANNOUNCED";
+  var big = wd ? ("TUESDAY " + ord(wd.getDate()).toUpperCase() + " " + MONTHS[wd.getMonth()].toUpperCase() + " " + wd.getFullYear()) : "DATE TO BE ANNOUNCED";
 
   var crownSVG = '<svg class="hero-crown" viewBox="0 0 160 44" width="125" fill="none" stroke="currentColor" stroke-width="1.2">' +
     '<path d="M20 38 C50 38, 65 24, 80 8 C95 24, 110 38, 140 38"/>' +
@@ -670,9 +670,9 @@ var CONFIG = {
     '<div class="hero-names-wrap">' +
       '<div class="hero-divider"><i></i></div>' +
       '<div class="names gold-foil">' +
-        esc(C.bride.split(" ")[0]) +
+        'Ayesha' +
         '<span class="bridge">' + esc(C.inviteBridge) + '</span>' +
-        esc(C.groom.split(" ")[0]) +
+        'Ahmed' +
       '</div>' +
       '<div class="hero-divider"><i></i></div>' +
     '</div>' +
@@ -757,7 +757,7 @@ var CONFIG = {
         '</div>' +
       '</div>' +
       '<label for="fnote">DUAS OR MESSAGE FOR THE COUPLE (OPTIONAL)</label>' +
-      '<textarea id="fnote" maxlength="300" placeholder="Write a blessing or wish for ' + esc(C.bride.split(" ")[0] + " & " + C.groom.split(" ")[0]) + '"></textarea>' +
+      '<textarea id="fnote" maxlength="300" placeholder="Write a blessing or wish for Ayesha & Ahmed"></textarea>' +
       '<button class="btn" type="submit">SEND RSVP VIA WHATSAPP</button>' +
       '<p class="muted rh">Your reply opens in WhatsApp, ready to send.</p>' +
       '<p class="muted" id="fm" role="status"></p>' +
@@ -905,7 +905,7 @@ var CONFIG = {
 
     var n = document.createElement("div");
     n.className = "names gold-foil";
-    n.innerHTML = esc(C.bride.split(" ")[0]) + '<span class="bridge">' + esc(C.inviteBridge) + '</span>' + esc(C.groom.split(" ")[0]);
+    n.innerHTML = 'Ayesha<span class="bridge">' + esc(C.inviteBridge) + '</span>Ahmed';
 
     var openBtn = document.createElement("button");
     openBtn.type = "button";
